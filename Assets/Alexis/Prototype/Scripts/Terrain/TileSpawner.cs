@@ -33,6 +33,7 @@ namespace Alexis.Prototype.Scripts.Terrain
                 foreach (TerrainMovement tile in spawnedTiles)
                 {
                     tile.MustMove = false;
+                    stopMovement = false;
                 }
             }
 
@@ -41,6 +42,7 @@ namespace Alexis.Prototype.Scripts.Terrain
                 foreach (TerrainMovement tile in spawnedTiles)
                 {
                     tile.ResumeMovement = true;
+                    resumeMovement = false;
                 }
             }
         }

@@ -125,6 +125,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d856d1b689e53a47a49d6d410f28d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Enemies.StopPlayer
+  minigamePart: {fileID: 2784933000402254123}
+  minigame: {fileID: 8088005060508243597}
+--- !u!1 &2784933000402254123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8456459901495935142}
+  - component: {fileID: 8088005060508243597}
+  m_Layer: 0
+  m_Name: MinigamePart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &8456459901495935142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2784933000402254123}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 298548194374485008}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8088005060508243597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2784933000402254123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e789519f1940186428bfd40ac5395448, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
+  PlayerHealth: {fileID: 0}
+  minimumSwipeDistance: 0.5
+  _encounterResilience: {fileID: 0}
+  _minigameWiningInput: 7
+  _damageOnLoss: 1
+  _damageReceived: 1
 --- !u!1 &8920410514623248538
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,7 +189,7 @@ GameObject:
   - component: {fileID: 7258524054586888910}
   - component: {fileID: 4179988130106079322}
   - component: {fileID: 8358503710204715909}
-  - component: {fileID: 432350914491693515}
+  - component: {fileID: 402613862651741973}
   m_Layer: 0
   m_Name: Obstacle
   m_TagString: Untagged
@@ -159,6 +211,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6369473565215163784}
+  - {fileID: 8456459901495935142}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!33 &7258524054586888910
@@ -240,7 +293,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &432350914491693515
+--- !u!114 &402613862651741973
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -249,8 +302,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8920410514623248538}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e789519f1940186428bfd40ac5395448, type: 3}
+  m_Script: {fileID: 11500000, guid: 523e65280e3d4754d9af73d23996d862, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
-  _swipeDamping: {x: 0, y: 0}
-  _minigameWiningInput: 5
+  m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.EncounterResilience
+  _maxHealth: 2

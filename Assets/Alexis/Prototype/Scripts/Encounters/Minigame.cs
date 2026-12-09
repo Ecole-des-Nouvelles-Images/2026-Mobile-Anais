@@ -1,3 +1,4 @@
+using Alexis.Prototype.Scripts.Player;
 using UnityEngine;
 
 namespace Alexis.Prototype.Scripts.Encounters
@@ -8,9 +9,11 @@ namespace Alexis.Prototype.Scripts.Encounters
         private Vector2 endTouchPosition;
         private Vector2 swipeDelta;
         
-        [SerializeField] private Vector2 _swipeDamping;
+        [HideInInspector] public PlayerHealth PlayerHealth;
         
-        private float minimumSwipeDistance;
+        //[SerializeField] private Vector2 _swipeDamping;
+        
+        [SerializeField] private float minimumSwipeDistance = 50;
 
         public enum TouchType
         {
@@ -22,14 +25,14 @@ namespace Alexis.Prototype.Scripts.Encounters
             SwipeDiagonalToUpperRight,
             SwipeDiagonalToUpperLeft,
             SwipeDiagonalToLowerRight,
-            SwipeDiagonalToLowerLeft
+            SwipeDiagonalToLowerLeft,
+            None
         }
         
         public TouchType HandleTouch()
         {
             if (Input.touchCount > 0)
             {
-                Debug.Log("Ecran touché");
                 if (Input.GetTouch(0).phase == TouchPhase.Began)
                 {
                     startTouchPosition = Input.GetTouch(0).position;
@@ -37,52 +40,41 @@ namespace Alexis.Prototype.Scripts.Encounters
 
                 if (Input.GetTouch(0).phase == TouchPhase.Ended)
                 {
+                    endTouchPosition = Input.GetTouch(0).position;
                     swipeDelta = endTouchPosition - startTouchPosition;
+                    
                     if (swipeDelta.magnitude >= minimumSwipeDistance)
                     {
-                        if (startTouchPosition.y > endTouchPosition.y && startTouchPosition.x > endTouchPosition.x)
-                        {
-                            return TouchType.SwipeDiagonalToLowerLeft;
-                        }
-
-                        if (startTouchPosition.y < endTouchPosition.y && startTouchPosition.x < endTouchPosition.x)
-                        {
-                            return TouchType.SwipeDiagonalToUpperRight;
-                        }
-
-                        if (startTouchPosition.y > endTouchPosition.y && startTouchPosition.x < endTouchPosition.x)
-                        {
-                            return TouchType.SwipeDiagonalToLowerRight;
-                        }
-
-                        if (startTouchPosition.y < endTouchPosition.y && startTouchPosition.x > endTouchPosition.x)
-                        {
-                            return TouchType.SwipeDiagonalToUpperLeft;
-                        }
-
-                        if (startTouchPosition.y < endTouchPosition.y && startTouchPosition.x == endTouchPosition.x)
-                        {
-                            return TouchType.SwipeUp;
-                        }
-
-                        if (startTouchPosition.y > endTouchPosition.y && startTouchPosition.x == endTouchPosition.x)
-                        {
-                            return TouchType.SwipeDown;
-                        }
-
-                        if (startTouchPosition.y == endTouchPosition.y && startTouchPosition.x < endTouchPosition.x)
-                        {
-                            return TouchType.SwipeRight;
-                        }
-
-                        if (startTouchPosition.y == endTouchPosition.y && startTouchPosition.x > endTouchPosition.x)
-                        {
-                            return TouchType.SwipeLeft;
-                        }
+                        return DetectSwipe(swipeDelta);
+                    }
+                    else {
+                        return TouchType.Tap;
                     }
                 }
             }
-            return TouchType.Tap;
+            return TouchType.None;
+        }
+        
+        private TouchType DetectSwipe(Vector2 delta)
+        {
+            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+
+            angle = (angle + 360f) % 360f;
+
+            int direction = Mathf.RoundToInt(angle / 45f) % 8;
+
+            return direction switch
+            {
+                0 => TouchType.SwipeRight,
+                1 => TouchType.SwipeDiagonalToUpperRight,
+                2 => TouchType.SwipeUp,
+                3 => TouchType.SwipeDiagonalToUpperLeft,
+                4 => TouchType.SwipeLeft,
+                5 => TouchType.SwipeDiagonalToLowerLeft,
+                6 => TouchType.SwipeDown,
+                7 => TouchType.SwipeDiagonalToLowerRight,
+                _ => TouchType.None
+            };
         }
     }
 }
