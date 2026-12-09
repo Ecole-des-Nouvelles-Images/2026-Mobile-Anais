@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Alexis.Prototype.Scripts.Encounters
 {
@@ -10,9 +12,12 @@ namespace Alexis.Prototype.Scripts.Encounters
         
         public event EventHandler OnDeath;
 
+        private MeshRenderer _meshRenderer;
+        
         void Start()
         {
             _currentHealth = _maxHealth;
+            _meshRenderer = gameObject.GetComponent<MeshRenderer>();
         }
         
         void Update()
@@ -23,9 +28,10 @@ namespace Alexis.Prototype.Scripts.Encounters
             }
         }
         
-        public void TakeDamage(int damage)
+        public void TakeDamage(int damage, Material material)
         {
             _currentHealth -= damage;
+            _meshRenderer.material = material;
         }
 
         private void Dies()

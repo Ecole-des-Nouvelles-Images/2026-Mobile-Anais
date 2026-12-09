@@ -128,7 +128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 523e65280e3d4754d9af73d23996d862, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.EncounterResilience
-  _encounter: {fileID: 0}
   _maxHealth: 2
 --- !u!1 &8136052905431601476
 GameObject:
@@ -176,10 +175,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
   PlayerHealth: {fileID: 0}
   minimumSwipeDistance: 0.5
-  _encounterResilience: {fileID: 0}
+  _materials:
+  - {fileID: 2100000, guid: a431a9f6193d9ed4b9546e046d4e9a93, type: 2}
+  - {fileID: 2100000, guid: 2ce193b8c1bdfd04f87083994815dc54, type: 2}
+  - {fileID: 2100000, guid: 17323d46c90a8004ebd46080b5e781d3, type: 2}
+  - {fileID: 2100000, guid: 1666c65c76ba52d43aabfbb5c5627e12, type: 2}
   _minigameWiningInput: 3
   _damageOnLoss: 1
   _damageReceived: 1
+  _timeBeforeAttack: 5
 --- !u!1 &8687634153375432450
 GameObject:
   m_ObjectHideFlags: 0
