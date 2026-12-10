@@ -9,9 +9,11 @@ namespace Alexis.Prototype.Scripts.Terrain
         [SerializeField] private GameObject _firstTile;
         [SerializeField] private GameObject _bossTile;
         [SerializeField] private Vector3 _offset;
+        [SerializeField] private Vector3 _bossTileOffset;
         
         private List<TerrainMovement> spawnedTiles = new();
-
+        private Vector3 _lastSpawnedTilePosition;
+        
         public bool stopMovement;
         public bool resumeMovement;
         
@@ -27,8 +29,9 @@ namespace Alexis.Prototype.Scripts.Terrain
                 GameObject spawnedTile = Instantiate(tile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
                 numberOfSpawnedObjects ++;
                 spawnedTiles.Add(spawnedTile.GetComponent<TerrainMovement>());
+                _lastSpawnedTilePosition = spawnedTile.transform.position;
             }
-            GameObject bossTile = Instantiate(_bossTile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
+            GameObject bossTile = Instantiate(_bossTile, transform.position + _bossTileOffset + _lastSpawnedTilePosition, Quaternion.identity, gameObject.transform);
             numberOfSpawnedObjects ++;
             spawnedTiles.Add(bossTile.GetComponentInChildren<TerrainMovement>());
         }

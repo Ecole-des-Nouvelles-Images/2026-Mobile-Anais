@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8254264642924599790}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1231578724562695374}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3113844362340390465}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 4451310349648515148}
   - component: {fileID: 4001161659808335192}
   - component: {fileID: 1286510654760971096}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: WallR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +214,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9161953291532084442}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 299710796738488985}
   - component: {fileID: 5351952215937171624}
   - component: {fileID: 9218135824698076791}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -358,7 +358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8118128239854855979}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PropsSpawnPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3153713947976921335}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -426,7 +426,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5834665383674074713}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Encounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457,7 +457,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4960879009742571304}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawn2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -491,7 +491,7 @@ GameObject:
   - component: {fileID: 2754915800340537239}
   - component: {fileID: 4074177203321590084}
   - component: {fileID: 7410363801604147703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: WallL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -600,7 +600,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3134296133458050046}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossTile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -617,8 +617,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8222170733606346233}
   - {fileID: 5834665383674074713}
@@ -637,7 +637,7 @@ GameObject:
   - component: {fileID: 8786535705535960741}
   - component: {fileID: 8743032451629152150}
   - component: {fileID: 2074936352049110152}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -701,7 +701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fd156e12c41e2d4da94c6e66f79ccc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Terrain.TerrainMovement
-  _translationSpeed: 0
+  _translationSpeed: 1
   MustMove: 1
   ResumeMovement: 0
 --- !u!114 &8743032451629152150
@@ -736,3 +736,6 @@ MonoBehaviour:
   _obstacleEncounters: []
   _encounterSpawnpoint: {fileID: 5834665383674074713}
   _offset: {x: 0, y: 0.5, z: 0}
+  _spawnEnemy: 0
+  _spawnObstacle: 0
+  _spawnTrap: 0

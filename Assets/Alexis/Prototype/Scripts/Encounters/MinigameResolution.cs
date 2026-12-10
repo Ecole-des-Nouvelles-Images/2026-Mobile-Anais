@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Alexis.Prototype.Scripts.Encounters.Ennemies;
 using Alexis.Prototype.Scripts.Terrain;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,9 +21,11 @@ namespace Alexis.Prototype.Scripts.Encounters
         [SerializeField] private int _damageOnLoss = 1;
         [SerializeField] private int _damageReceived = 1;
 
-        [Header("Timer"), Space(5)]
-        [SerializeField ] private float _timeBeforeAttack = 5;
+        [Header("Timer"), Space(5)] 
+        [SerializeField] private TextMeshProUGUI _timeText;
+        [SerializeField] private float _timeBeforeAttack = 5;
         private float timeInEncounter;
+        private int printedNumber;
         
         [Header("Components")]
         private EncounterResilience _encounterResilience;
@@ -48,29 +51,39 @@ namespace Alexis.Prototype.Scripts.Encounters
         void Update()
         {
             timeInEncounter += Time.deltaTime;
+            printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
+            _timeText.text = printedNumber.ToString();
             if (timeInEncounter >= _timeBeforeAttack)
             {
-                PlayerHealth.TakeDamage(_damageOnLoss);
-                timeInEncounter = 0;
+                PlayerDamaged();
             }
             
             lastTouchDone = HandleTouch();
             if (lastTouchDone == _minigameWiningInput)
             {
                 _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
-                //Debug.Log(stances[_minigameWiningInput]);
-                _encounterResilience.TakeDamage(_damageReceived, stances[_minigameWiningInput]);
-                Debug.Log("Minigame Wining input is : " + _minigameWiningInput);
-                
+                EncounterDamaged();
             }
             else if(lastTouchDone != TouchType.None)
             {
-                PlayerHealth.TakeDamage(_damageOnLoss);
+                PlayerDamaged();
             }
         }
-        void EncounterResilienceOnDeath(object sender, EventArgs e)
+        private void EncounterResilienceOnDeath(object sender, EventArgs e)
         {
             tileSpawner.resumeMovement = true;
+        }
+
+        private void PlayerDamaged()
+        {
+            PlayerHealth.TakeDamage(_damageOnLoss);
+            timeInEncounter = 0;
+        }
+        
+        private void EncounterDamaged()
+        {
+            _encounterResilience.TakeDamage(_damageReceived, stances[_minigameWiningInput]);
+            timeInEncounter = 0;
         }
     }
 }

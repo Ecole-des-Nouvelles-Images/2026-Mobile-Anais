@@ -575,7 +575,7 @@ MonoBehaviour:
   _firstTile: {fileID: 1304822551121278313, guid: c8b1a795b23ed6f4a8287ffbe36ccf30, type: 3}
   _bossTile: {fileID: 5825439615289653972, guid: 9005c48ef01c15240a841605b6189418, type: 3}
   _offset: {x: 0, y: 0, z: 4}
-  _bossTileOffset: {x: 0, y: 0, z: 4.5}
+  _bossTileOffset: {x: 0, y: 0, z: 6.5}
   stopMovement: 0
   resumeMovement: 0
 --- !u!1660057539 &9223372036854775807

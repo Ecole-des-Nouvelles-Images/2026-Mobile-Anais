@@ -58,9 +58,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         private TouchType DetectSwipe(Vector2 delta)
         {
             float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
-
             angle = (angle + 360f) % 360f;
-
             int direction = Mathf.RoundToInt(angle / 45f) % 8;
 
             return direction switch
