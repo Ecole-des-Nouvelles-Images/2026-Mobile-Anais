@@ -17,11 +17,6 @@ namespace Alexis.Prototype.Scripts.Encounters
                 
                 Debug.Log("No TileSpawner found!");
             }
-            // minigame =  GetComponentInParent<Minigame>();
-            // if (tileSpawner == null) {
-            //     
-            //     Debug.Log("No Minigame found!");
-            // }
         }
 
         private void OnTriggerEnter(Collider other)
@@ -30,7 +25,6 @@ namespace Alexis.Prototype.Scripts.Encounters
                 
                 PlayerHealth playerHealth = other.gameObject.GetComponentInChildren<PlayerHealth>();
                 if (playerHealth != null) {
-                    Debug.Log("PlayerHealth : " + playerHealth);
                     minigame.PlayerHealth = playerHealth;
                 }
                 tileSpawner.stopMovement = true;

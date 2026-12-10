@@ -10,7 +10,7 @@ namespace Alexis.Prototype.Scripts.Encounters
     public class MinigameResolution : Minigame
     {
         [Header("ScriptableObject")]
-        [SerializeField] private EnnemyStanceSo[] _so;
+        [SerializeField] private EnnemyStanceSo[] _stances;
         
         [Header("Win conditions"), Space(5)]
         public TouchType _minigameWiningInput;
@@ -29,7 +29,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         private TileSpawner tileSpawner;
         
         [Header("Dico")]
-        private Dictionary<TouchType, Material> stances;
+        private Dictionary<TouchType, Material> stances = new();
         
         
         private TouchType lastTouchDone;
@@ -39,8 +39,7 @@ namespace Alexis.Prototype.Scripts.Encounters
             _encounterResilience = GetComponentInParent<EncounterResilience>();
             _encounterResilience.OnDeath += EncounterResilienceOnDeath;
             tileSpawner = GetComponentInParent<TileSpawner>();
-            //Remplis le dico
-            foreach (EnnemyStanceSo stance in _so)
+            foreach (EnnemyStanceSo stance in _stances)
             {
                 stances.Add(stance.TouchType, stance.Material);
             }
@@ -58,7 +57,8 @@ namespace Alexis.Prototype.Scripts.Encounters
             lastTouchDone = HandleTouch();
             if (lastTouchDone == _minigameWiningInput)
             {
-                _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length-1)];
+                _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
+                //Debug.Log(stances[_minigameWiningInput]);
                 _encounterResilience.TakeDamage(_damageReceived, stances[_minigameWiningInput]);
                 Debug.Log("Minigame Wining input is : " + _minigameWiningInput);
                 

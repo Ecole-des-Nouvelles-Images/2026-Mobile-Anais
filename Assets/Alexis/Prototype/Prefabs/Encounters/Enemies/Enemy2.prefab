@@ -175,10 +175,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
   PlayerHealth: {fileID: 0}
   minimumSwipeDistance: 0.5
-  _so:
+  _stances:
   - {fileID: 11400000, guid: 133a600fe37063c4eb7a2caea7882281, type: 2}
+  - {fileID: 11400000, guid: feab015dc5664fd4ca17060246e419da, type: 2}
   _minigameWiningInput: 4
-  _possibleInputs: 03000000
+  _possibleInputs: 0300000000000000
   _damageOnLoss: 1
   _damageReceived: 1
   _timeBeforeAttack: 5

@@ -6,9 +6,11 @@ namespace Alexis.Prototype.Scripts.Terrain
     public class TileSpawner : MonoBehaviour
     {
         [SerializeField] private List<GameObject> _tiles;
+        [SerializeField] private GameObject _firstTile;
+        [SerializeField] private GameObject _bossTile;
         [SerializeField] private Vector3 _offset;
         
-        private List<TerrainMovement> spawnedTiles = new List<TerrainMovement>();
+        private List<TerrainMovement> spawnedTiles = new();
 
         public bool stopMovement;
         public bool resumeMovement;
@@ -17,12 +19,18 @@ namespace Alexis.Prototype.Scripts.Terrain
         void Start()
         {
             int numberOfSpawnedObjects = 0;
+            GameObject firstTile = Instantiate(_firstTile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
+            numberOfSpawnedObjects ++;
+            spawnedTiles.Add(firstTile.GetComponentInChildren<TerrainMovement>());
             foreach (GameObject tile in _tiles)
             {
                 GameObject spawnedTile = Instantiate(tile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
                 numberOfSpawnedObjects ++;
                 spawnedTiles.Add(spawnedTile.GetComponent<TerrainMovement>());
             }
+            GameObject bossTile = Instantiate(_bossTile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
+            numberOfSpawnedObjects ++;
+            spawnedTiles.Add(bossTile.GetComponentInChildren<TerrainMovement>());
         }
 
         // Update is called once per frame
