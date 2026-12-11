@@ -730,6 +730,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4330395771951193725, guid: 88d05e0cd856ff74caa8741f4d1bc845, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: da32b2c3ba23a1f4998e7cf72d743fff, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -743,6 +747,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7797764769918881699, guid: f340880f88febf342af327d877552c2b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9eb2d18a66b656145be482828c904d03, type: 2}
     - target: {fileID: 8590552303990058614, guid: f340880f88febf342af327d877552c2b, type: 3}
       propertyPath: m_Name
       value: SM_GobChat
@@ -800,6 +808,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7833919961295907665, guid: b2b82be55839c5042aba914cef606194, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e0b7f77d2c4f72d40a6299f37fb8532e, type: 2}
     - target: {fileID: 8626452409118214788, guid: b2b82be55839c5042aba914cef606194, type: 3}
       propertyPath: m_Name
       value: SM_Player
@@ -857,6 +869,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7256744439662557689, guid: d8227cbd3fcc98b41a4cfa000bea65a9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 408d08bca1052c944af997234d5dc520, type: 2}
     - target: {fileID: 8430191229584491158, guid: d8227cbd3fcc98b41a4cfa000bea65a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.372
