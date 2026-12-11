@@ -246,63 +246,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1001 &864316990
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2582752561537799756, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_Name
-      value: VFX Slash
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6790824192397762955, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
 --- !u!1 &1307081855
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,6 +325,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1547572067 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2163641406048388063, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+  m_PrefabInstance: {fileID: 1571812781}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1571812781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -633,8 +581,12 @@ MonoBehaviour:
   _bossTile: {fileID: 5825439615289653972, guid: 9005c48ef01c15240a841605b6189418, type: 3}
   _offset: {x: 0, y: 0, z: 4}
   _bossTileOffset: {x: 0, y: 0, z: 6.5}
-  stopMovement: 0
-  resumeMovement: 0
+  _player: {fileID: 1547572067}
+  _walkVfxPrefab: {fileID: 6611376204252168276, guid: ee135306bdbb8354ab6b065213b9b827, type: 3}
+  _walkVfxOffset: {x: 0, y: -0.5, z: -0.5}
+  StopMovement: 0
+  ResumeMovement: 0
+  _walkVFXDuration: 0.25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -644,4 +596,3 @@ SceneRoots:
   - {fileID: 1743553407}
   - {fileID: 1307081858}
   - {fileID: 1571812781}
-  - {fileID: 864316990}

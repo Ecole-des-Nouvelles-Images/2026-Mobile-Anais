@@ -414,6 +414,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.EncounterResilience
   _maxHealth: 2
+  _slashVfxPrefab: {fileID: 2582752561537799756, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
+  _deathVfxPrefab: {fileID: 4526911934535747997, guid: 4b8cadde1f7c7434fa037ae77a3fa425, type: 3}
+  _slashVfxOffset: {x: 0, y: 0.5, z: -0.5}
+  _deathVfxOffset: {x: 0, y: 0.5, z: -0.5}
 --- !u!1 &8373743072861484333
 GameObject:
   m_ObjectHideFlags: 0

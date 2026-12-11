@@ -5,17 +5,33 @@ namespace Alexis.Prototype.Scripts.Terrain
 {
     public class TileSpawner : MonoBehaviour
     {
+        [Header("Tiles")]
         [SerializeField] private List<GameObject> _tiles;
         [SerializeField] private GameObject _firstTile;
         [SerializeField] private GameObject _bossTile;
+        
+        [Header("Offsets"), Space(5)]
         [SerializeField] private Vector3 _offset;
         [SerializeField] private Vector3 _bossTileOffset;
+        
+        [Header("Player"), Space(5)]
+        [SerializeField] private Transform _player;
+        
+        [Header("VFX"), Space(5)]
+        [SerializeField] private GameObject _walkVfxPrefab;
+        
+        [Header("VFXOffsets"), Space(5)]
+        [SerializeField] private Vector3 _walkVfxOffset;
         
         private List<TerrainMovement> spawnedTiles = new();
         private Vector3 _lastSpawnedTilePosition;
         
-        public bool stopMovement;
-        public bool resumeMovement;
+        public bool StopMovement;
+        public bool ResumeMovement;
+        private bool spawnWalkVFX = true;
+
+        [SerializeField] private float _walkVFXDuration = 0.5f;
+        private float lastWalkVFXTime;
         
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -34,28 +50,46 @@ namespace Alexis.Prototype.Scripts.Terrain
             GameObject bossTile = Instantiate(_bossTile, transform.position + _bossTileOffset + _lastSpawnedTilePosition, Quaternion.identity, gameObject.transform);
             numberOfSpawnedObjects ++;
             spawnedTiles.Add(bossTile.GetComponentInChildren<TerrainMovement>());
+            DoWalkVfx();
         }
 
         // Update is called once per frame
         void Update()
         {
-            if (stopMovement)
+            if (StopMovement)
             {
                 foreach (TerrainMovement tile in spawnedTiles)
                 {
                     tile.MustMove = false;
-                    stopMovement = false;
+                    StopMovement = false;
+                    spawnWalkVFX = false;
                 }
             }
 
-            if (resumeMovement)
+            if (ResumeMovement)
             {
                 foreach (TerrainMovement tile in spawnedTiles)
                 {
                     tile.ResumeMovement = true;
-                    resumeMovement = false;
+                    ResumeMovement = false;
+                    lastWalkVFXTime = _walkVFXDuration;
+                    spawnWalkVFX = true;
                 }
             }
+
+            if (spawnWalkVFX)
+            {
+                lastWalkVFXTime += Time.deltaTime;
+                if (lastWalkVFXTime >= _walkVFXDuration)
+                {
+                    DoWalkVfx();
+                    lastWalkVFXTime = 0;
+                }
+            }
+        }
+
+        private void DoWalkVfx() {
+            Instantiate(_walkVfxPrefab, _player.position + _walkVfxOffset, Quaternion.identity, _player.gameObject.transform);
         }
     }
 }

@@ -71,7 +71,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         }
         private void EncounterResilienceOnDeath(object sender, EventArgs e)
         {
-            tileSpawner.resumeMovement = true;
+            tileSpawner.ResumeMovement = true;
         }
 
         private void PlayerDamaged()
