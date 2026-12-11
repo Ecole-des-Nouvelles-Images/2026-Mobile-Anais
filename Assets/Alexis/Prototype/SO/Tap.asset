@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Tap
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.Ennemies.EnnemyStanceSo
   TouchType: 0
-  Material: {fileID: 2100000, guid: a431a9f6193d9ed4b9546e046d4e9a93, type: 2}
+  Texture2D: {fileID: 0}

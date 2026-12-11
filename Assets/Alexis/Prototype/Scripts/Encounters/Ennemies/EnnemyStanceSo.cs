@@ -6,6 +6,6 @@ namespace Alexis.Prototype.Scripts.Encounters.Ennemies
     public class EnnemyStanceSo : ScriptableObject
     {
         public Minigame.TouchType TouchType;
-        public Material Material;
+        public Texture2D Texture2D;
     }
 }

@@ -173,7 +173,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 17323d46c90a8004ebd46080b5e781d3, type: 2}
+  - {fileID: -876546973899608171, guid: 66a43dd0566af634ea80c2c5f2edd490, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -236,6 +236,7 @@ MonoBehaviour:
   _deathVfxPrefab: {fileID: 4526911934535747997, guid: 4b8cadde1f7c7434fa037ae77a3fa425, type: 3}
   _slashVfxOffset: {x: 0, y: 0.5, z: -0.5}
   _deathVfxOffset: {x: 0, y: 0.5, z: -0.5}
+  material: {fileID: -876546973899608171, guid: 66a43dd0566af634ea80c2c5f2edd490, type: 3}
 --- !u!1 &7991324976325482232
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,8 +423,8 @@ MonoBehaviour:
   _stances:
   - {fileID: 11400000, guid: 133a600fe37063c4eb7a2caea7882281, type: 2}
   - {fileID: 11400000, guid: feab015dc5664fd4ca17060246e419da, type: 2}
-  _minigameWiningInput: 3
-  _possibleInputs: 0300000000000000
+  _minigameWiningInput: 7
+  _possibleInputs: 0400000007000000
   _damageOnLoss: 1
   _damageReceived: 1
   _timeText: {fileID: 3290358698412769608}

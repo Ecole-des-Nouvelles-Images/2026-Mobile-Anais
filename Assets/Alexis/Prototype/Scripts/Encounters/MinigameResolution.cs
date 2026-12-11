@@ -10,6 +10,17 @@ namespace Alexis.Prototype.Scripts.Encounters
 {
     public class MinigameResolution : Minigame
     {
+        private enum EncouterType
+        {
+            Enemy,
+            Obstacle,
+            Trap,
+            None
+        }
+        
+        [Header("EncounterType")]
+        [SerializeField] private EncouterType _encounterType;
+        
         [Header("ScriptableObject")]
         [SerializeField] private EnnemyStanceSo[] _stances;
         
@@ -32,8 +43,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         private TileSpawner tileSpawner;
         
         [Header("Dico")]
-        private Dictionary<TouchType, Material> stances = new();
-        
+        private Dictionary<TouchType, Texture2D> stances = new();
         
         private TouchType lastTouchDone;
 
@@ -44,31 +54,46 @@ namespace Alexis.Prototype.Scripts.Encounters
             tileSpawner = GetComponentInParent<TileSpawner>();
             foreach (EnnemyStanceSo stance in _stances)
             {
-                stances.Add(stance.TouchType, stance.Material);
+                stances.Add(stance.TouchType, stance.Texture2D);
             }
         }
         
         void Update()
         {
-            timeInEncounter += Time.deltaTime;
-            printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
-            _timeText.text = printedNumber.ToString();
-            if (timeInEncounter >= _timeBeforeAttack)
+            lastTouchDone = HandleTouch();
+            
+            if (_encounterType == EncouterType.Enemy)
             {
-                PlayerDamaged();
+                timeInEncounter += Time.deltaTime;
+                printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
+                _timeText.text = printedNumber.ToString();
+                if (timeInEncounter >= _timeBeforeAttack)
+                {
+                    PlayerDamaged();
+                }
+                
+                if (lastTouchDone == _minigameWiningInput)
+                {
+                    _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
+                    EncounterDamaged();
+                }
+                
+                else if(lastTouchDone != TouchType.None)
+                {
+                    PlayerDamaged();
+                }
             }
             
-            lastTouchDone = HandleTouch();
-            if (lastTouchDone == _minigameWiningInput)
+            else if (_encounterType == EncouterType.Obstacle || _encounterType == EncouterType.Trap)
             {
-                _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
-                EncounterDamaged();
-            }
-            else if(lastTouchDone != TouchType.None)
-            {
-                PlayerDamaged();
+                if (lastTouchDone == _minigameWiningInput)
+                {
+                    _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
+                    EncounterDamaged();
+                }
             }
         }
+        
         private void EncounterResilienceOnDeath(object sender, EventArgs e)
         {
             tileSpawner.ResumeMovement = true;

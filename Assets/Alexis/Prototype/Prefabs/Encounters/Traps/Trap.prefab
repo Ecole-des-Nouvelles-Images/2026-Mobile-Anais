@@ -49,8 +49,8 @@ MonoBehaviour:
   _stances:
   - {fileID: 11400000, guid: 133a600fe37063c4eb7a2caea7882281, type: 2}
   - {fileID: 11400000, guid: feab015dc5664fd4ca17060246e419da, type: 2}
-  _minigameWiningInput: 0
-  _possibleInputs: 0300000000000000
+  _minigameWiningInput: 7
+  _possibleInputs: 0400000007000000
   _damageOnLoss: 1
   _damageReceived: 1
   _timeText: {fileID: 4513296940691414550}
@@ -355,7 +355,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2ce193b8c1bdfd04f87083994815dc54, type: 2}
+  - {fileID: -876546973899608171, guid: 66a43dd0566af634ea80c2c5f2edd490, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

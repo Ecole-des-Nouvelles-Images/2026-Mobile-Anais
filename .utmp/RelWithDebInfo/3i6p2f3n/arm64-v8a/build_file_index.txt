@@ -1,0 +1,2 @@
+C:\Users\a.verne\Desktop\LocalRepo\2026-Mobile-Anais\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\a.verne\Desktop\LocalRepo\2026-Mobile-Anais\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
