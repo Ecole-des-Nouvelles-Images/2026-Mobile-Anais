@@ -16,6 +16,7 @@ namespace Alexis.Prototype.Scripts.Player
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
+            GameManager.Instance.AddPlayer(gameObject);
             _maxHealth = _healthImages.Count;
             currentHealth = _maxHealth;
         }

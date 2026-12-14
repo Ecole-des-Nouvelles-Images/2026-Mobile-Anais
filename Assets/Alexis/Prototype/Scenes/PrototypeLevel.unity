@@ -928,7 +928,7 @@ Transform:
   m_GameObject: {fileID: 1743553406}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.4, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -957,8 +957,8 @@ MonoBehaviour:
   - {fileID: 399433258735365164, guid: 002dddfd890bdef429db47e4c65f6680, type: 3}
   _firstTile: {fileID: 1304822551121278313, guid: c8b1a795b23ed6f4a8287ffbe36ccf30, type: 3}
   _bossTile: {fileID: 5825439615289653972, guid: 9005c48ef01c15240a841605b6189418, type: 3}
-  _offset: {x: 0, y: 0, z: 4}
-  _bossTileOffset: {x: 0, y: 0.25, z: 6.5}
+  _offset: {x: 0, y: -0.4, z: 4}
+  _bossTileOffset: {x: 0, y: -0.4, z: 6.5}
   _player: {fileID: 1547572067}
   _walkVfxPrefab: {fileID: 6611376204252168276, guid: ee135306bdbb8354ab6b065213b9b827, type: 3}
   _walkVfxOffset: {x: 0, y: -0.5, z: -0.5}
@@ -1069,7 +1069,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1001 &4307510699668556271
+--- !u!1001 &2484793905538623379
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1077,79 +1077,59 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 517914179600455754, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
+    - target: {fileID: 1761200140382342171, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
+      propertyPath: m_Name
+      value: Trou
       objectReference: {fileID: 0}
-    - target: {fileID: 517914179600455754, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
+    - target: {fileID: 3357924303256026040, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
+      propertyPath: _timeText
+      value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 1736818336345951338, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1736818336345951338, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1736818336345951338, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.4
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 1.53
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.92387956
+      value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.38268343
+      value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 45
+      value: 90
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4117770068717722613, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+    - target: {fileID: 3840175367549383139, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7961605960155416875, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_Name
-      value: WaterPuddle
-      objectReference: {fileID: 0}
-    - target: {fileID: 7961605960155416875, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1162,4 +1142,4 @@ SceneRoots:
   - {fileID: 1307081858}
   - {fileID: 1571812781}
   - {fileID: 2042861610}
-  - {fileID: 4307510699668556271}
+  - {fileID: 2484793905538623379}

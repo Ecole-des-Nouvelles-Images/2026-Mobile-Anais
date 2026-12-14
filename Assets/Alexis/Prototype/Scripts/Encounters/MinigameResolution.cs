@@ -28,9 +28,6 @@ namespace Alexis.Prototype.Scripts.Encounters
         private float timeInEncounter;
         private int printedNumber;
         
-        [Header("Slider"), Space(5)]
-        [SerializeField] private Slider _slider;
-        
         [Header("Components")]
         private EncounterResilience _encounterResilience;
         private TileSpawner tileSpawner;

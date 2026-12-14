@@ -629,9 +629,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Player.PlayerHealth
   _healthImages:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 6181892578501070970}
+  - {fileID: 4262850966287101162}
+  - {fileID: 2031495053026381068}
   _maxHealth: 3
 --- !u!1 &6985878267265791178
 GameObject:

@@ -146,12 +146,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce9a76e164f0abe4a815ed8554e0f83f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnEncounter
-  _enemyEncounters: []
+  _enemyEncounters:
+  - {fileID: 6190397248615828550, guid: 55c79f83e7c2505469bf923109ac02f4, type: 3}
+  - {fileID: 1682852361884263896, guid: 062bf00ee1e58e0479c28cbf9d2e228a, type: 3}
   _trapEncounters:
   - {fileID: 7961605960155416875, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
-  _obstacleEncounters: []
+  _obstacleEncounters:
+  - {fileID: 8920410514623248538, guid: e01ef83726756974cb468c19a30670fb, type: 3}
   _encounterSpawnpoint: {fileID: 1338952997448169301}
-  _offset: {x: 0, y: 0.5, z: 0}
+  _offset: {x: 0, y: 0.4, z: 0}
   _spawnEnemy: 0
   _spawnObstacle: 0
   _spawnTrap: 0

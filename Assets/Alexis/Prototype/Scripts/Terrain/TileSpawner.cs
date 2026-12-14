@@ -37,23 +37,29 @@ namespace Alexis.Prototype.Scripts.Terrain
         
         [SerializeField] private TerrainDestruction _terrainDestruction;
         
+        
+        
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            _terrainDestruction.TileDestroyed += OnTileDestroyed;
             int numberOfSpawnedObjects = 0;
-            GameObject firstTile = Instantiate(_firstTile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
+            _terrainDestruction.TileDestroyed += OnTileDestroyed;
+            Vector3 trueOffset = new Vector3(transform.position.x, transform.position.y + _offset.y, transform.position.z + _offset.z * numberOfSpawnedObjects);
+            GameObject firstTile = Instantiate(_firstTile, trueOffset, Quaternion.identity, gameObject.transform);
             numberOfSpawnedObjects ++;
+            trueOffset = new Vector3(transform.position.x, transform.position.y + _offset.y,
+                transform.position.z + _offset.z * numberOfSpawnedObjects);
             spawnedTiles.Add(firstTile.GetComponentInChildren<TerrainMovement>());
             foreach (GameObject tile in _tiles)
             {
-                GameObject spawnedTile = Instantiate(tile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
+                GameObject spawnedTile = Instantiate(tile, trueOffset, Quaternion.identity, gameObject.transform);
                 numberOfSpawnedObjects ++;
+                trueOffset = new Vector3(transform.position.x, transform.position.y + _offset.y,
+                    transform.position.z + _offset.z * numberOfSpawnedObjects);
                 spawnedTiles.Add(spawnedTile.GetComponent<TerrainMovement>());
                 _lastSpawnedTilePosition = spawnedTile.transform.position;
             }
             GameObject bossTile = Instantiate(_bossTile, transform.position + _bossTileOffset + _lastSpawnedTilePosition, Quaternion.identity, gameObject.transform);
-            numberOfSpawnedObjects ++;
             spawnedTiles.Add(bossTile.GetComponentInChildren<TerrainMovement>());
             DoWalkVfx();
         }
