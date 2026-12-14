@@ -9,6 +9,10 @@ namespace Alexis.Prototype.Scripts.Encounters
         private Vector2 endTouchPosition;
         private Vector2 swipeDelta;
         
+        [Header("EncounterType")]
+        public EncouterType EncounterType;
+        
+        [Header("PlayerHealth"), Space(5)]
         [HideInInspector] public PlayerHealth PlayerHealth;
         
         //[SerializeField] private Vector2 _swipeDamping;
@@ -26,6 +30,14 @@ namespace Alexis.Prototype.Scripts.Encounters
             SwipeDiagonalToUpperLeft,
             SwipeDiagonalToLowerRight,
             SwipeDiagonalToLowerLeft,
+            None
+        }
+        
+        public enum EncouterType
+        {
+            Enemy,
+            Obstacle,
+            Trap,
             None
         }
         

@@ -4,23 +4,13 @@ using Alexis.Prototype.Scripts.Encounters.Ennemies;
 using Alexis.Prototype.Scripts.Terrain;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace Alexis.Prototype.Scripts.Encounters
 {
     public class MinigameResolution : Minigame
     {
-        private enum EncouterType
-        {
-            Enemy,
-            Obstacle,
-            Trap,
-            None
-        }
-        
-        [Header("EncounterType")]
-        [SerializeField] private EncouterType _encounterType;
-        
         [Header("ScriptableObject")]
         [SerializeField] private EnnemyStanceSo[] _stances;
         
@@ -37,6 +27,9 @@ namespace Alexis.Prototype.Scripts.Encounters
         [SerializeField] private float _timeBeforeAttack = 5;
         private float timeInEncounter;
         private int printedNumber;
+        
+        [Header("Slider"), Space(5)]
+        [SerializeField] private Slider _slider;
         
         [Header("Components")]
         private EncounterResilience _encounterResilience;
@@ -60,10 +53,9 @@ namespace Alexis.Prototype.Scripts.Encounters
         
         void Update()
         {
-            lastTouchDone = HandleTouch();
-            
-            if (_encounterType == EncouterType.Enemy)
+            if (EncounterType == EncouterType.Enemy)
             {
+                lastTouchDone = HandleTouch();
                 timeInEncounter += Time.deltaTime;
                 printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
                 _timeText.text = printedNumber.ToString();
@@ -84,13 +76,18 @@ namespace Alexis.Prototype.Scripts.Encounters
                 }
             }
             
-            else if (_encounterType == EncouterType.Obstacle || _encounterType == EncouterType.Trap)
+            else if (EncounterType == EncouterType.Obstacle)
             {
                 if (lastTouchDone == _minigameWiningInput)
                 {
                     _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
                     EncounterDamaged();
                 }
+            }
+            
+            else if (EncounterType == EncouterType.Trap) 
+            {
+                
             }
         }
         
@@ -109,6 +106,11 @@ namespace Alexis.Prototype.Scripts.Encounters
         {
             _encounterResilience.TakeDamage(_damageReceived, stances[_minigameWiningInput]);
             timeInEncounter = 0;
+        }
+
+        public void MovePlayer(float value)
+        {
+            PlayerHealth.gameObject.transform.position = new Vector3(value, 0, 0);
         }
     }
 }

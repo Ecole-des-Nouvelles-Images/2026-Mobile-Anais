@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Alexis.Prototype.Scripts.Player;
 using UnityEngine;
 
 namespace Alexis.Prototype.Scripts.Terrain
@@ -33,9 +35,12 @@ namespace Alexis.Prototype.Scripts.Terrain
         [SerializeField] private float _walkVFXDuration = 0.5f;
         private float lastWalkVFXTime;
         
+        [SerializeField] private TerrainDestruction _terrainDestruction;
+        
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
+            _terrainDestruction.TileDestroyed += OnTileDestroyed;
             int numberOfSpawnedObjects = 0;
             GameObject firstTile = Instantiate(_firstTile, transform.position + _offset * numberOfSpawnedObjects, Quaternion.identity, gameObject.transform);
             numberOfSpawnedObjects ++;
@@ -90,6 +95,11 @@ namespace Alexis.Prototype.Scripts.Terrain
 
         private void DoWalkVfx() {
             Instantiate(_walkVfxPrefab, _player.position + _walkVfxOffset, Quaternion.identity, _player.gameObject.transform);
+        }
+        
+        private void OnTileDestroyed(object sender, GameObject tile)
+        {
+                spawnedTiles.Remove(tile.GetComponent<TerrainMovement>());
         }
     }
 }
