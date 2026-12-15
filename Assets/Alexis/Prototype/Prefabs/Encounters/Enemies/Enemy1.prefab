@@ -236,7 +236,6 @@ MonoBehaviour:
   _deathVfxPrefab: {fileID: 4526911934535747997, guid: 4b8cadde1f7c7434fa037ae77a3fa425, type: 3}
   _slashVfxOffset: {x: 0, y: 0.5, z: -0.5}
   _deathVfxOffset: {x: 0, y: 0.5, z: -0.5}
-  material: {fileID: -876546973899608171, guid: 66a43dd0566af634ea80c2c5f2edd490, type: 3}
 --- !u!1 &7991324976325482232
 GameObject:
   m_ObjectHideFlags: 0
@@ -418,6 +417,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e789519f1940186428bfd40ac5395448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
+  TypeOfEncounter: 0
+  TypeOfTrap: 0
+  TypeOfObstacle: 0
   PlayerHealth: {fileID: 0}
   minimumSwipeDistance: 0.5
   _stances:
@@ -428,7 +430,9 @@ MonoBehaviour:
   _damageOnLoss: 1
   _damageReceived: 1
   _timeText: {fileID: 3290358698412769608}
-  _timeBeforeAttack: 2
+  _timeBeforeAttack: 1
+  _pitCollider: {fileID: 0}
+  _timeBetweenSwipes: 0
 --- !u!1 &8687634153375432450
 GameObject:
   m_ObjectHideFlags: 0

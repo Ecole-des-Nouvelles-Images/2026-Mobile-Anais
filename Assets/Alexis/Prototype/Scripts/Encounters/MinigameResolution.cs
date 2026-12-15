@@ -102,14 +102,12 @@ namespace Alexis.Prototype.Scripts.Encounters
                     if (hasSwipped)
                     {
                         timeSinceSwap += Time.deltaTime;
-                        Debug.Log("Timer Ongoing :  " + timeSinceSwap);
                         if (timeSinceSwap >= _timeBetweenSwipes)
                         {
                             hasSwipped = false;
                             timeSinceSwap = 0;
                             _minigameWiningInput = _possibleInputs[0];
                             _encounterResilience.HealMax();
-                            Debug.Log("Healed");
                         }
                     }
                     if (lastTouchDone == _minigameWiningInput)
