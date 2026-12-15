@@ -150,8 +150,11 @@ MonoBehaviour:
   - {fileID: 6190397248615828550, guid: 55c79f83e7c2505469bf923109ac02f4, type: 3}
   - {fileID: 1682852361884263896, guid: 062bf00ee1e58e0479c28cbf9d2e228a, type: 3}
   _trapEncounters:
+  - {fileID: 1761200140382342171, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
+  - {fileID: 1419047660826694891, guid: 468f3fe478eafc740b13875c205dd056, type: 3}
   - {fileID: 7961605960155416875, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
   _obstacleEncounters:
+  - {fileID: 8108540720098660012, guid: 3d009ad89ac094040930feab65e29413, type: 3}
   - {fileID: 8920410514623248538, guid: e01ef83726756974cb468c19a30670fb, type: 3}
   _encounterSpawnpoint: {fileID: 1338952997448169301}
   _offset: {x: 0, y: 0.4, z: 0}

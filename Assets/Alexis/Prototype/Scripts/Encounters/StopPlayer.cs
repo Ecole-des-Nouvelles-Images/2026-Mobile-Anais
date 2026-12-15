@@ -27,7 +27,7 @@ namespace Alexis.Prototype.Scripts.Encounters
                 if (playerHealth != null) {
                     minigame.PlayerHealth = playerHealth;
                 }
-                if (minigame.EncounterType != Minigame.EncouterType.Trap) {
+                if (minigame.TypeOfEncounter != Minigame.EncounterType.Trap) {
                     tileSpawner.StopMovement = true;
                 }
                 minigamePart.SetActive(true);

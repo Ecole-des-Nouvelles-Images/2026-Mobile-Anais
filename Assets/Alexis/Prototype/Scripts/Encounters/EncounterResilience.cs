@@ -32,6 +32,11 @@ namespace Alexis.Prototype.Scripts.Encounters
                 Dies();
             }
         }
+
+        public void HealMax()
+        {
+            _currentHealth = _maxHealth;
+        }
         
         public void TakeDamage(int damage, Texture2D texture)
         {
