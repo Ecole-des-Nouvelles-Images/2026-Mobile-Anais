@@ -280,8 +280,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e789519f1940186428bfd40ac5395448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.MinigameResolution
+  TypeOfEncounter: 0
+  TypeOfTrap: 0
+  TypeOfObstacle: 0
   PlayerHealth: {fileID: 0}
-  minimumSwipeDistance: 0.5
+  minimumSwipeDistance: 0.1
   _stances:
   - {fileID: 11400000, guid: 133a600fe37063c4eb7a2caea7882281, type: 2}
   - {fileID: 11400000, guid: feab015dc5664fd4ca17060246e419da, type: 2}
@@ -290,7 +293,9 @@ MonoBehaviour:
   _damageOnLoss: 1
   _damageReceived: 1
   _timeText: {fileID: 1718145953837418691}
-  _timeBeforeAttack: 2
+  _timeBeforeAttack: 1
+  _pitCollider: {fileID: 0}
+  _timeBetweenSwipes: 0
 --- !u!1 &4829039328231388706
 GameObject:
   m_ObjectHideFlags: 0
