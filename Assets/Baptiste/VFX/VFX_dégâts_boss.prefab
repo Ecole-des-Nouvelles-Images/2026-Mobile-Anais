@@ -52,7 +52,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4080729256452559622
 Transform:
   m_ObjectHideFlags: 0
@@ -323,7 +323,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 25
-      minScalar: 25
+      minScalar: 35
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -786,7 +786,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.8
+      value: 0.34
       mode: 0
       spread: 0
       speed:
@@ -1015,7 +1015,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 11
+        scalar: 0
         minScalar: 30
         maxCurve:
           serializedVersion: 2
