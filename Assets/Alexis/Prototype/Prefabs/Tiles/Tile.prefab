@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fd156e12c41e2d4da94c6e66f79ccc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.TerrainMovement
-  _translationSpeed: 1
+  _translationSpeed: 1.2
   MustMove: 1
   ResumeMovement: 0
 --- !u!114 &1584915647459529713
