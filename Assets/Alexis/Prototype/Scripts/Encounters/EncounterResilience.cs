@@ -8,14 +8,21 @@ namespace Alexis.Prototype.Scripts.Encounters
         [SerializeField] private int _maxHealth = 2;
         private int _currentHealth;
         
+        [Header("VFX"), Space (5)]
+        [SerializeField] private GameObject _slashVfxPrefab;
+        [SerializeField] private GameObject _deathVfxPrefab;
+        
+        [SerializeField] private Vector3 _slashVfxOffset;
+        [SerializeField] private Vector3 _deathVfxOffset;
+        
         public event EventHandler OnDeath;
-
-        private MeshRenderer _meshRenderer;
+        
+        private Material material;
         
         void Start()
         {
             _currentHealth = _maxHealth;
-            _meshRenderer = gameObject.GetComponent<MeshRenderer>();
+            material = gameObject.GetComponent<MeshRenderer>().material;
         }
         
         void Update()
@@ -25,15 +32,22 @@ namespace Alexis.Prototype.Scripts.Encounters
                 Dies();
             }
         }
-        
-        public void TakeDamage(int damage, Material material)
+
+        public void HealMax()
         {
+            _currentHealth = _maxHealth;
+        }
+        
+        public void TakeDamage(int damage, Texture2D texture)
+        {
+            Instantiate(_slashVfxPrefab, transform.position + _slashVfxOffset, transform.rotation);
             _currentHealth -= damage;
-            _meshRenderer.material = material;
+            material.SetTexture("_Texture2D", texture) ;
         }
 
         private void Dies()
         {
+            Instantiate(_deathVfxPrefab, transform.position + _deathVfxOffset, transform.rotation);
             Destroy(gameObject);
             OnDeath?.Invoke(this, EventArgs.Empty);
         }

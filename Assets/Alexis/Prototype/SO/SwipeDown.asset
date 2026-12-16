@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SwipeDown
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.Ennemies.EnnemyStanceSo
   TouchType: 4
-  Material: {fileID: 2100000, guid: 1666c65c76ba52d43aabfbb5c5627e12, type: 2}
+  Texture2D: {fileID: 2800000, guid: 3ee40aaabbf39384796e9eb22f62c16a, type: 3}

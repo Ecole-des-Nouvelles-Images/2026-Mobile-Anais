@@ -25,6 +25,19 @@ namespace Alexis.Prototype.Scripts.Terrain
                 Instantiate(_enemyEncounters[index], _encounterSpawnpoint.position + _offset,
                     _enemyEncounters[index].transform.rotation, gameObject.transform);
             }
+            
+            else if (_spawnObstacle)
+            {
+                int index = Random.Range(0, _obstacleEncounters.Count);
+                Instantiate(_obstacleEncounters[index], _encounterSpawnpoint.position + _offset, _enemyEncounters[index].transform.rotation, gameObject.transform);
+            }
+            
+            else if (_spawnTrap)
+            {
+                int index = Random.Range(0, _trapEncounters.Count);
+                Instantiate(_trapEncounters[index], _encounterSpawnpoint.position + _offset,
+                    _trapEncounters[index].transform.rotation, gameObject.transform);
+            }
             else {
                 int randomNumber = Random.Range(0, 100);
                 if (randomNumber < 70)
