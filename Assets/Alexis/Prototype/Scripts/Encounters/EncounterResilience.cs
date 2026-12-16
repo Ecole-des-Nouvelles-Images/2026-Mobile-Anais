@@ -22,7 +22,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         void Start()
         {
             _currentHealth = _maxHealth;
-            material = gameObject.GetComponent<MeshRenderer>().material;
+            material = gameObject.GetComponentInChildren<MeshRenderer>().material;
         }
         
         void Update()
