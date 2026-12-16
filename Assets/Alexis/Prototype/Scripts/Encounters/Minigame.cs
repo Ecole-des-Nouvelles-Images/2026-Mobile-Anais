@@ -9,10 +9,18 @@ namespace Alexis.Prototype.Scripts.Encounters
         private Vector2 endTouchPosition;
         private Vector2 swipeDelta;
         
+        [Header("EncounterType")]
+        public EncounterType TypeOfEncounter;
+
+        [Header("TrapType")] 
+        public TrapType TypeOfTrap;
+        
+        [Header("ObstacleType")] 
+        public ObstacleType TypeOfObstacle;
+
         [HideInInspector] public PlayerHealth PlayerHealth;
         
-        //[SerializeField] private Vector2 _swipeDamping;
-        
+        [Header("MinimumSwipe"), Space(5)]
         [SerializeField] private float minimumSwipeDistance = 50;
 
         public enum TouchType
@@ -26,6 +34,29 @@ namespace Alexis.Prototype.Scripts.Encounters
             SwipeDiagonalToUpperLeft,
             SwipeDiagonalToLowerRight,
             SwipeDiagonalToLowerLeft,
+            None
+        }
+        
+        public enum EncounterType
+        {
+            Enemy,
+            Obstacle,
+            Trap,
+            None
+        }
+
+        public enum TrapType
+        {
+            Pit,
+            BearTrap,
+            WaterPuddle,
+            None
+        }
+        
+        public enum ObstacleType
+        {
+            Log,
+            Rock,
             None
         }
         
