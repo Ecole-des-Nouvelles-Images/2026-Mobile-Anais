@@ -9,6 +9,8 @@ namespace Alexis.Prototype.Scripts.Player
         public int PlayerAttack;
         public bool DodgeNextAttack;
         
+        
+        
         void Awake()
         {
             if (Instance == null) Instance = this;
