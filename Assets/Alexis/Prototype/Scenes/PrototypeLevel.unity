@@ -1083,6 +1083,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2163641406048388063, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
   m_PrefabInstance: {fileID: 1571812781}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1547572068 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5385352826050889771, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+  m_PrefabInstance: {fileID: 1571812781}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef921687c9d71cd43863749155fde33e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Player.PlayerHealth
 --- !u!1 &1549847980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,6 +1286,34 @@ PrefabInstance:
     - target: {fileID: 5938015590829962833, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1969980302}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: HealPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Alexis.Prototype.Scripts.Player.PlayerManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728358259948752354, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1672,6 +1711,65 @@ MonoBehaviour:
   ResumeMovement: 0
   _walkVFXDuration: 0.25
   _terrainDestruction: {fileID: 1571812782}
+--- !u!114 &1805746045 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6008247288204300789, guid: 3dfda8e3cdd721844ad6835e2fa32c66, type: 3}
+  m_PrefabInstance: {fileID: 1571812781}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1969980301
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1969980303}
+  - component: {fileID: 1969980302}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1969980302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969980301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed09ba78930f75944ba8ac760cc97de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Player.PlayerManager
+  playerHealth: {fileID: 1547572068}
+  PlayerAttack: 0
+  DodgeNextAttack: 0
+  potionsNumber: {fileID: 1805746045}
+--- !u!4 &1969980303
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969980301}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2042861606
 GameObject:
   m_ObjectHideFlags: 0
@@ -1929,6 +2027,7 @@ SceneRoots:
   - {fileID: 1734419259}
   - {fileID: 735399470}
   - {fileID: 1428616799}
+  - {fileID: 1969980303}
   - {fileID: 208995053}
   - {fileID: 1743553407}
   - {fileID: 1307081858}

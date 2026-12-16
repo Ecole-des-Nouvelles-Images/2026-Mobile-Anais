@@ -10,28 +10,34 @@ namespace Alexis.Prototype.Scripts.Player
         [SerializeField] private List<Image> _healthImages;
         
         [Header("Health"), Space(10)]
-        [SerializeField] private int _maxHealth;
-        private int currentHealth;
+        public int MaxHealth;
+        public int CurrentHealth;
         
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             GameManager.Instance.AddPlayer(gameObject);
-            _maxHealth = _healthImages.Count;
-            currentHealth = _maxHealth;
+            MaxHealth = _healthImages.Count;
+            CurrentHealth = MaxHealth;
         }
 
         void Update()
         {
-            if (currentHealth <= 0) {
+            if (CurrentHealth <= 0) {
                 GameManager.Instance.PlayerDead();
             }
         }
 
         public void TakeDamage(int amount)
         {
-            _healthImages[currentHealth - 1].fillAmount = 0; 
-            currentHealth -= amount;
+            _healthImages[CurrentHealth - 1].fillAmount = 0; 
+            CurrentHealth -= amount;
+        }
+
+        public void Heal(int amount)
+        {
+            _healthImages[CurrentHealth].fillAmount = 100;
+            CurrentHealth += amount;
         }
     }
 }
