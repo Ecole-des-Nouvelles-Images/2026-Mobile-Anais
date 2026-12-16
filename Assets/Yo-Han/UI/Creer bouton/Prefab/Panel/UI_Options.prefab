@@ -564,7 +564,7 @@ GameObject:
   - component: {fileID: 6725421968111049285}
   - component: {fileID: 3703596881749499294}
   m_Layer: 5
-  m_Name: Panel_Option
+  m_Name: UI_Options
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
