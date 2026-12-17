@@ -125,8 +125,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.PropsSpawner
   _props:
-  - {fileID: 1403897956690717152, guid: ab6d8e85ff1298a46a584d6bc2999417, type: 3}
-  - {fileID: 3936314768660211629, guid: 4cf7f5bd68a16994780d4d54670b50e9, type: 3}
+  - {fileID: 7154072595064404999, guid: f4c06a99ca2be6c48a84b1322235ed6e, type: 3}
+  - {fileID: 4075093855910498971, guid: 481339b43b291da4fbfe106c8e748e9f, type: 3}
+  - {fileID: 173718711617270714, guid: 2138841c0fa3e6649ba351141b34385d, type: 3}
+  - {fileID: 2644088413253705441, guid: 96f8c6e4c3b2da74b925fc632d729757, type: 3}
+  - {fileID: 144104805655343908, guid: cfa41b95ef0a0e84fbde5337ebefc6c9, type: 3}
+  - {fileID: 6041566518113473323, guid: cf977637f7bffaf43acf3d269a241b17, type: 3}
+  - {fileID: 560886300025899374, guid: f5370eaad0eef2540ae0d0f080dc511b, type: 3}
   _spawnpoints:
   - {fileID: 2965398881495171124}
   - {fileID: 653166336075347104}
