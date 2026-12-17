@@ -1,5 +1,6 @@
 using Alexis.Prototype.Scripts.Player;
 using Alexis.Prototype.Scripts.Terrain;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Alexis.Prototype.Scripts.Encounters
@@ -7,8 +8,11 @@ namespace Alexis.Prototype.Scripts.Encounters
     public class StopPlayer : MonoBehaviour
     {
         private TileSpawner tileSpawner;
-        [SerializeField] private GameObject minigamePart;
-        [SerializeField] private Minigame minigame;
+        
+        
+        [SerializeField] private GameObject _minigamePart;
+        [SerializeField] private Minigame _minigame;
+        [SerializeField] private Minigame.EncounterType _encounterType;
 
         private void Start()
         {
@@ -25,12 +29,12 @@ namespace Alexis.Prototype.Scripts.Encounters
                 
                 PlayerHealth playerHealth = other.gameObject.GetComponentInChildren<PlayerHealth>();
                 if (playerHealth != null) {
-                    minigame.PlayerHealth = playerHealth;
+                    _minigame.PlayerHealth = playerHealth;
                 }
-                if (minigame.TypeOfEncounter != Minigame.EncounterType.Trap) {
+                if (_minigame.TypeOfEncounter != Minigame.EncounterType.Trap) {
                     tileSpawner.StopMovement = true;
                 }
-                minigamePart.SetActive(true);
+                _minigamePart.SetActive(true);
             }
         }
     }

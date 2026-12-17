@@ -4,6 +4,7 @@ using Alexis.Prototype.Scripts.Encounters.Ennemies;
 using Alexis.Prototype.Scripts.Terrain;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using Random = UnityEngine.Random;
 
 namespace Alexis.Prototype.Scripts.Encounters
@@ -47,7 +48,7 @@ namespace Alexis.Prototype.Scripts.Encounters
         
         private bool pitJumped = false;
 
-        void Start()
+        private void Start()
         {
             _encounterResilience = GetComponentInParent<EncounterResilience>();
             _encounterResilience.OnDeath += EncounterResilienceOnDeath;
@@ -57,87 +58,96 @@ namespace Alexis.Prototype.Scripts.Encounters
                 stances.Add(stance.TouchType, stance.Texture2D);
             }
         }
-        
-        void Update()
+
+        private void Update()
         {
-            if (TypeOfEncounter == EncounterType.Enemy)
+            switch (TypeOfEncounter)
             {
-                lastTouchDone = HandleTouch();
-                timeInEncounter += Time.deltaTime;
-                printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
-                _timeText.text = printedNumber.ToString();
-                if (timeInEncounter >= _timeBeforeAttack)
+                case EncounterType.Enemy or EncounterType.Boss:
                 {
-                    PlayerDamaged();
-                }
+                    if (!EventSystem.current.IsPointerOverGameObject()) {
+                        lastTouchDone = HandleTouch();
+                    }
+                    timeInEncounter += Time.deltaTime;
+                    printedNumber = (int)_timeBeforeAttack - (int)timeInEncounter;
+                    _timeText.text = printedNumber.ToString();
+                    if (timeInEncounter >= _timeBeforeAttack)
+                    {
+                        PlayerDamaged();
+                    }
                 
-                if (lastTouchDone == _minigameWiningInput)
-                {
-                    _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
-                    EncounterDamaged();
-                }
-                
-                else if(lastTouchDone != TouchType.None)
-                {
-                    PlayerDamaged();
-                }
-            }
-            
-            else if (TypeOfEncounter == EncounterType.Obstacle)
-            {
-                lastTouchDone = HandleTouch();
-                if (TypeOfObstacle == ObstacleType.Rock)
-                {
                     if (lastTouchDone == _minigameWiningInput)
                     {
                         _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
                         EncounterDamaged();
                     }
-                }
                 
-                else if (TypeOfObstacle == ObstacleType.Log)
-                {
-                    TouchType lastWinningInput = _minigameWiningInput;
-                    TouchType newWinningInput = TouchType.None;
-                    if (hasSwipped)
+                    else if(lastTouchDone != TouchType.None)
                     {
-                        timeSinceSwap += Time.deltaTime;
-                        if (timeSinceSwap >= _timeBetweenSwipes)
-                        {
-                            hasSwipped = false;
-                            timeSinceSwap = 0;
-                            _minigameWiningInput = _possibleInputs[0];
-                            _encounterResilience.HealMax();
-                        }
+                        PlayerDamaged();
                     }
-                    if (lastTouchDone == _minigameWiningInput)
-                    {
-                        foreach (TouchType input in _possibleInputs)
-                        {
-                            if (lastWinningInput != input && input != TouchType.None)
-                            {
-                                newWinningInput = input;
-                            }
-                        }
-                        _minigameWiningInput = newWinningInput;
-                        EncounterDamaged();
-                        hasSwipped = true;
-                    }
+
+                    break;
                 }
-            }
-            
-            else if (TypeOfEncounter == EncounterType.Trap) 
-            {
-                if (TypeOfTrap == TrapType.Pit)
+                case EncounterType.Obstacle:
                 {
                     lastTouchDone = HandleTouch();
-                    
-                    if (lastTouchDone == _minigameWiningInput && !pitJumped)
+                    if (TypeOfObstacle == ObstacleType.Rock)
                     {
-                        pitJumped = true;
-                        GameManager.Instance.Player.transform.Translate(Vector3.up, Space.World);
-                        _pitCollider.SetActive(false);
+                        if (lastTouchDone == _minigameWiningInput)
+                        {
+                            _minigameWiningInput = _possibleInputs[Random.Range(0, _possibleInputs.Length)];
+                            EncounterDamaged();
+                        }
                     }
+                
+                    else if (TypeOfObstacle == ObstacleType.Log)
+                    {
+                        TouchType lastWinningInput = _minigameWiningInput;
+                        TouchType newWinningInput = TouchType.None;
+                        if (hasSwipped)
+                        {
+                            timeSinceSwap += Time.deltaTime;
+                            if (timeSinceSwap >= _timeBetweenSwipes)
+                            {
+                                hasSwipped = false;
+                                timeSinceSwap = 0;
+                                _minigameWiningInput = _possibleInputs[0];
+                                _encounterResilience.HealMax();
+                            }
+                        }
+                        if (lastTouchDone == _minigameWiningInput)
+                        {
+                            foreach (TouchType input in _possibleInputs)
+                            {
+                                if (lastWinningInput != input && input != TouchType.None)
+                                {
+                                    newWinningInput = input;
+                                }
+                            }
+                            _minigameWiningInput = newWinningInput;
+                            EncounterDamaged();
+                            hasSwipped = true;
+                        }
+                    }
+
+                    break;
+                }
+                case EncounterType.Trap:
+                {
+                    if (TypeOfTrap == TrapType.Pit)
+                    {
+                        lastTouchDone = HandleTouch();
+                    
+                        if (lastTouchDone == _minigameWiningInput && !pitJumped)
+                        {
+                            pitJumped = true;
+                            GameManager.Instance.Player.transform.Translate(Vector3.up, Space.World);
+                            _pitCollider.SetActive(false);
+                        }
+                    }
+
+                    break;
                 }
             }
         }
