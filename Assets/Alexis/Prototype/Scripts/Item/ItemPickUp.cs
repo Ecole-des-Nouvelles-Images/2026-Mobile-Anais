@@ -12,7 +12,6 @@ namespace Alexis.Prototype.Scripts.Item
             if (other.CompareTag("Player"))
             {
                 PlayerManager.Instance.AddItem(_itemSo);
-                Debug.Log("Picked up " + _itemSo);
             }
         }
     }

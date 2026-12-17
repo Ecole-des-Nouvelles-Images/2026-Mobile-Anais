@@ -66,8 +66,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d856d1b689e53a47a49d6d410f28d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Enemies.StopPlayer
-  minigamePart: {fileID: 5225535263235502293}
-  minigame: {fileID: 741944998845045199}
+  _minigamePart: {fileID: 5225535263235502293}
+  _minigame: {fileID: 741944998845045199}
+  _encounterType: 0
 --- !u!1 &850940629168792949
 GameObject:
   m_ObjectHideFlags: 0
@@ -418,7 +419,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8643190437957604093
 Transform:
   m_ObjectHideFlags: 0

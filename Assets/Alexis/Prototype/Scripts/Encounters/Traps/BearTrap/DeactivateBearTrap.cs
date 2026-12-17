@@ -7,7 +7,6 @@ namespace Alexis.Prototype.Scripts.Encounters.Traps.BearTrap
         [SerializeField] private GameObject _damageZone;
         
         public void TrapDeactivated() {
-            Debug.Log("Trap deactivated");
             _damageZone.SetActive(false);
         }
     }
