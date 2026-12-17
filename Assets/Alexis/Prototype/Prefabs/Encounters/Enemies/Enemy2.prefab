@@ -27,10 +27,11 @@ Transform:
   m_GameObject: {fileID: 140030447256593414}
   serializedVersion: 2
   m_LocalRotation: {x: 0.38268343, y: -0, z: -0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8256197889004558221}
   m_Father: {fileID: 2295020121523935059}
   m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!33 &1613076690079079850
@@ -116,17 +117,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 970768298914338404}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.49999997}
+  m_LocalRotation: {x: -0.38268343, y: -0, z: -0, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 0, z: -0.3}
   m_LocalScale: {x: 0.024999999, y: 0.025, z: 0.025}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4908907284514382414}
-  m_Father: {fileID: 2295020121523935059}
+  m_Father: {fileID: 5072236279031016748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.5, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7684824423094312158
@@ -182,7 +183,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 970768298914338404}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
@@ -226,7 +227,6 @@ Transform:
   - {fileID: 5072236279031016748}
   - {fileID: 5401084789508598318}
   - {fileID: 5831931707537664991}
-  - {fileID: 8256197889004558221}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &907311669946904221
@@ -264,7 +264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.EncounterResilience
   _maxHealth: 2
-  _slashVfxPrefab: {fileID: 5728348048086212609, guid: 4733de2799a773c449960d93543229d7, type: 3}
+  _slashVfxPrefab: {fileID: 2582752561537799756, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
   _deathVfxPrefab: {fileID: 4526911934535747997, guid: 4b8cadde1f7c7434fa037ae77a3fa425, type: 3}
   _slashVfxOffset: {x: 0, y: 0.5, z: -0.5}
   _deathVfxOffset: {x: 0, y: 0.5, z: -0.5}
@@ -395,8 +395,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb1b6a1475e517742b762da7d4f260e8, type: 2}
+  m_sharedMaterial: {fileID: 4099199995460828849, guid: bb1b6a1475e517742b762da7d4f260e8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -531,5 +531,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d856d1b689e53a47a49d6d410f28d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Enemies.StopPlayer
-  minigamePart: {fileID: 3992272779162287043}
-  minigame: {fileID: 4233976329542720626}
+  _minigamePart: {fileID: 3992272779162287043}
+  _minigame: {fileID: 4233976329542720626}
+  _encounterType: 0

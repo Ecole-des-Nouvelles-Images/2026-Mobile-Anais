@@ -36,7 +36,6 @@ namespace Alexis.Prototype.Scripts
         public void AddPlayer(GameObject player) {
             Player = player;
             PlayerHealth = player.GetComponent<PlayerHealth>();
-            Debug.Log(PlayerHealth);
         }
 
         public void PlayerDead() {
