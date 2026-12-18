@@ -16,7 +16,7 @@ namespace Alexis.Prototype.Scripts.Terrain
             {
                 if (Random.Range(0, 100) <= 70)
                 {
-                    Instantiate(_props[Random.Range(0, _props.Count)], spawnpoint.position, spawnpoint.rotation, gameObject.transform);
+                    Instantiate(_props[Random.Range(0, _props.Count)], spawnpoint.position, spawnpoint.rotation, spawnpoint.gameObject.transform);
                 }
             }
         }
