@@ -139,7 +139,7 @@ namespace Alexis.Prototype.Scripts.Encounters
                     {
                         lastTouchDone = HandleTouch();
                     
-                        if (lastTouchDone == _minigameWiningInput && !pitJumped)
+                        if (lastTouchDone == _minigameWiningInput && !pitJumped && GameManager.Instance.Player.transform.position.y == 0)
                         {
                             pitJumped = true;
                             GameManager.Instance.Player.transform.Translate(Vector3.up, Space.World);

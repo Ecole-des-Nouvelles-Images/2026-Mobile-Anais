@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2e961ed3a1fe9e4c85e7d3e3424f12c, type: 3}
-  m_Name: DiagonalLowerRight
+  m_Name: GC_Diag_LowerLeft
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.Ennemies.EnnemyStanceSo
-  TouchType: 7
-  Texture2D: {fileID: 2800000, guid: acf5bb8c266db714bad039a87f942744, type: 3}
+  TouchType: 8
+  Texture2D: {fileID: 2800000, guid: e5622527773bd9d4abcf980357112483, type: 3}
