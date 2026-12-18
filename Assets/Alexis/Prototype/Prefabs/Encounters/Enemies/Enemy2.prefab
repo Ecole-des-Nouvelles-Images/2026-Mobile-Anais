@@ -264,10 +264,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.Encounters.EncounterResilience
   _maxHealth: 2
-  _slashVfxPrefab: {fileID: 2582752561537799756, guid: 5659ac03a44f17249b743e1ec269c718, type: 3}
+  _slashVfxPrefab: {fileID: 6327234186900665477, guid: 0e5cc1640405894489b04e213791dacb, type: 3}
   _deathVfxPrefab: {fileID: 4526911934535747997, guid: 4b8cadde1f7c7434fa037ae77a3fa425, type: 3}
-  _slashVfxOffset: {x: 0, y: 0.5, z: -0.5}
-  _deathVfxOffset: {x: 0, y: 0.5, z: -0.5}
+  _slashVfxOffset: {x: 0, y: -0.4, z: 0}
+  _deathVfxOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &3992272779162287043
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,7 +318,7 @@ MonoBehaviour:
   PlayerHealth: {fileID: 0}
   minimumSwipeDistance: 0.1
   _stances:
-  - {fileID: 11400000, guid: 133a600fe37063c4eb7a2caea7882281, type: 2}
+  - {fileID: 11400000, guid: bf78055ff22228d4e81a3a239d38f121, type: 2}
   - {fileID: 11400000, guid: feab015dc5664fd4ca17060246e419da, type: 2}
   _minigameWiningInput: 7
   _possibleInputs: 0400000007000000
