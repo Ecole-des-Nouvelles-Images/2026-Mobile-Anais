@@ -157,7 +157,7 @@ MonoBehaviour:
   - {fileID: 8108540720098660012, guid: 3d009ad89ac094040930feab65e29413, type: 3}
   - {fileID: 8920410514623248538, guid: e01ef83726756974cb468c19a30670fb, type: 3}
   _encounterSpawnpoint: {fileID: 1338952997448169301}
-  _offset: {x: 0, y: 0.4, z: 0}
+  _offset: {x: 0, y: 0.1, z: 0}
   _spawnEnemy: 0
   _spawnObstacle: 0
   _spawnTrap: 0

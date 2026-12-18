@@ -1,5 +1,6 @@
 using Alexis.Prototype.Scripts.Player;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace Alexis.Prototype.Scripts.Encounters
 {
@@ -42,6 +43,7 @@ namespace Alexis.Prototype.Scripts.Encounters
             Enemy,
             Obstacle,
             Trap,
+            Boss,
             None
         }
 
