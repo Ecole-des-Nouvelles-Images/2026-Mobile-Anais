@@ -126,12 +126,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Alexis.Prototype.Scripts.PropsSpawner
   _props:
   - {fileID: 7154072595064404999, guid: f4c06a99ca2be6c48a84b1322235ed6e, type: 3}
-  - {fileID: 4075093855910498971, guid: 481339b43b291da4fbfe106c8e748e9f, type: 3}
-  - {fileID: 173718711617270714, guid: 2138841c0fa3e6649ba351141b34385d, type: 3}
-  - {fileID: 2644088413253705441, guid: 96f8c6e4c3b2da74b925fc632d729757, type: 3}
-  - {fileID: 144104805655343908, guid: cfa41b95ef0a0e84fbde5337ebefc6c9, type: 3}
   - {fileID: 6041566518113473323, guid: cf977637f7bffaf43acf3d269a241b17, type: 3}
-  - {fileID: 560886300025899374, guid: f5370eaad0eef2540ae0d0f080dc511b, type: 3}
+  - {fileID: 4075093855910498971, guid: 481339b43b291da4fbfe106c8e748e9f, type: 3}
   _spawnpoints:
   - {fileID: 2965398881495171124}
   - {fileID: 653166336075347104}
@@ -156,8 +152,6 @@ MonoBehaviour:
   - {fileID: 1682852361884263896, guid: 062bf00ee1e58e0479c28cbf9d2e228a, type: 3}
   _trapEncounters:
   - {fileID: 1761200140382342171, guid: e70f4e3b58d8117468fe074b1785c8fc, type: 3}
-  - {fileID: 1419047660826694891, guid: 468f3fe478eafc740b13875c205dd056, type: 3}
-  - {fileID: 7961605960155416875, guid: 0832a3ae037f5c5479c8f4b9f08a0c15, type: 3}
   _obstacleEncounters:
   - {fileID: 8108540720098660012, guid: 3d009ad89ac094040930feab65e29413, type: 3}
   - {fileID: 8920410514623248538, guid: e01ef83726756974cb468c19a30670fb, type: 3}
