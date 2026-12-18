@@ -1,4 +1,5 @@
 using System;
+using Alexis.Prototype.Scripts.Terrain;
 using UnityEngine;
 
 namespace Alexis.Prototype.Scripts.Encounters
@@ -19,10 +20,13 @@ namespace Alexis.Prototype.Scripts.Encounters
         
         private Material material;
         
+        private TerrainMovement _terrainMovement;
+        
         void Start()
         {
             _currentHealth = _maxHealth;
-            material = gameObject.GetComponent<MeshRenderer>().material;
+            material = gameObject.GetComponentInChildren<MeshRenderer>().material;
+            _terrainMovement = GetComponentInParent<TerrainMovement>();
         }
         
         void Update()
@@ -40,14 +44,14 @@ namespace Alexis.Prototype.Scripts.Encounters
         
         public void TakeDamage(int damage, Texture2D texture)
         {
-            Instantiate(_slashVfxPrefab, transform.position + _slashVfxOffset, transform.rotation);
+            Instantiate(_slashVfxPrefab, transform.position + _slashVfxOffset, transform.rotation, _terrainMovement.gameObject.transform);
             _currentHealth -= damage;
             material.SetTexture("_Texture2D", texture) ;
         }
 
         private void Dies()
         {
-            Instantiate(_deathVfxPrefab, transform.position + _deathVfxOffset, transform.rotation);
+            Instantiate(_deathVfxPrefab, transform.position + _deathVfxOffset, transform.rotation, _terrainMovement.gameObject.transform);
             Destroy(gameObject);
             OnDeath?.Invoke(this, EventArgs.Empty);
         }
