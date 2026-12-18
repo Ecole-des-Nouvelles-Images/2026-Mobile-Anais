@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 23253463717044598}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4, y: 0, z: 0}
+  m_LocalPosition: {x: -1.2, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -128,6 +128,10 @@ MonoBehaviour:
   - {fileID: 7154072595064404999, guid: f4c06a99ca2be6c48a84b1322235ed6e, type: 3}
   - {fileID: 6041566518113473323, guid: cf977637f7bffaf43acf3d269a241b17, type: 3}
   - {fileID: 4075093855910498971, guid: 481339b43b291da4fbfe106c8e748e9f, type: 3}
+  - {fileID: 7990240468912126778, guid: b84aba75f658d804db762a45d8768a21, type: 3}
+  - {fileID: 67378524592550279, guid: f5370eaad0eef2540ae0d0f080dc511b, type: 3}
+  - {fileID: 3791826413745291743, guid: cfa41b95ef0a0e84fbde5337ebefc6c9, type: 3}
+  - {fileID: 2644088413253705441, guid: 96f8c6e4c3b2da74b925fc632d729757, type: 3}
   _spawnpoints:
   - {fileID: 2965398881495171124}
   - {fileID: 653166336075347104}
@@ -243,8 +247,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3, y: 0.1, z: 4}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5886468506446071072}
+  m_Children: []
   m_Father: {fileID: 6123297084581407485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3518085011101006178
@@ -462,7 +465,7 @@ Transform:
   m_GameObject: {fileID: 2421250934133019239}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4, y: 0, z: 0.25}
+  m_LocalPosition: {x: -1.2, y: 0, z: 1.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -493,7 +496,7 @@ Transform:
   m_GameObject: {fileID: 3064927802882365787}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4, y: 0, z: 0.25}
+  m_LocalPosition: {x: 1.2, y: 0, z: 1.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -636,7 +639,7 @@ Transform:
   m_GameObject: {fileID: 4065163991297771917}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4, y: 0, z: -0.25}
+  m_LocalPosition: {x: -1.2, y: 0, z: -1.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -667,7 +670,7 @@ Transform:
   m_GameObject: {fileID: 4621208525036191973}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4, y: 0, z: -0.25}
+  m_LocalPosition: {x: 1.2, y: 0, z: -1.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -698,7 +701,7 @@ Transform:
   m_GameObject: {fileID: 5245173530638018938}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4, y: 0, z: 0}
+  m_LocalPosition: {x: 1.2, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -728,7 +731,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7366986104590355486}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -739,7 +742,7 @@ Transform:
   - {fileID: 1082105778390118490}
   - {fileID: 5860153932253242426}
   - {fileID: 3170051746861571526}
-  m_Father: {fileID: 5115666678773101290}
+  m_Father: {fileID: 6123297084581407485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6012564145505144086
 PrefabInstance:
@@ -804,6 +807,9 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 079b34927f716c6469f33a7ef56d1542, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5886468506446071072}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 079b34927f716c6469f33a7ef56d1542, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5115666678773101290}

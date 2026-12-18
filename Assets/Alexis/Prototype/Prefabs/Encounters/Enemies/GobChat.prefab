@@ -463,7 +463,7 @@ MonoBehaviour:
   _damageOnLoss: 1
   _damageReceived: 1
   _timeText: {fileID: 3290358698412769608}
-  _timeBeforeAttack: 2
+  _timeBeforeAttack: 1.5
   _pitCollider: {fileID: 0}
   _timeBetweenSwipes: 0
 --- !u!1 &8687634153375432450
